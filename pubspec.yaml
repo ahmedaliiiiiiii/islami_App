@@ -1,0 +1,48 @@
+name: islami
+description: "A new islami Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_native_splash: ^2.4.6
+  flutter_svg: ^2.2.0
+  textfield_search: ^0.11.1
+  google_fonts: ^6.3.0
+  shared_preferences: ^2.5.3
+  injectable: ^2.5.1
+  dio: ^5.9.0
+  just_audio: ^0.9.42
+  audioplayers: ^5.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app icon/download.png"  # 1024x1024 recommended
+  adaptive_icon_background: "#202020"  # Optional background
+  adaptive_icon_foreground: "assets/images/app icon/download.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/onboarding_images/
+    - assets/images/home_screen_images/nav_bar_images/
+    - assets/images/Quran_images/
+    - assets/images/sebha_mages/
+    - assets/images/hadith_images/
+    - assets/files/ahadeth.txt
+    - assets/files/
+    - assets/images/radio_images/

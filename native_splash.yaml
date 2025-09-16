@@ -1,0 +1,17 @@
+flutter_native_splash:
+  color: "#202020"               # Background color (dark gray)
+  image: assets/images/splash_images/splash_mosque.png  # Main splash image
+  branding: assets/images/splash_images/branding.png  # Optional branding logo (PNG)
+  android_gravity: center        # Centers content on Android
+  ios_content_mode: center       # Centers content on iOS
+  fullscreen: true               # Fullscreen splash screen
+  android: true                  # Enable for Android
+  ios: true                      # Enable for iOS
+
+  android_12: # Android 12+ specific settings
+    image: assets/images/splash_images/splash_mosque.png  # Same as parent
+    color: "#202020"
+    branding: assets/images/splash_images/branding.png
+    # Same as parent
+    # icon_background_color: "#29384D"  # Uncomment if needed
+    # background_image_android: "assets/images/Group 1.png"  # Uncomment if needed
