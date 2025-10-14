@@ -37,7 +37,7 @@ class _RadioTabState extends State<RadioTab> {
     try {
       final radioModel = await radioService.getRadios();
       setState(() {
-        radios = radioModel?.radios;
+        radios = radioModel?.radios?.cast<Radios>();
         isLoading = false;
       });
     } catch (e) {

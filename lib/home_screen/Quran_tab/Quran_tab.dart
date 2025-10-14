@@ -192,6 +192,9 @@ class _QuranTabState extends State<QuranTab> {
                               ),
                             )
                           : ListView.builder(
+                              physics: ScrollPhysics(
+                                parent: BouncingScrollPhysics(),
+                              ),
                               scrollDirection: Axis.horizontal,
                               itemCount: mostRecentSuras.length,
                               itemBuilder: (context, index) {
@@ -233,6 +236,7 @@ class _QuranTabState extends State<QuranTab> {
                       backgroundColor: ColorManager.background,
                       onRefresh: _refreshAll,
                       child: ListView.separated(
+                        physics: ScrollPhysics(parent: BouncingScrollPhysics()),
                         itemCount: filteredSuras.length,
                         separatorBuilder: (context, index) => Divider(
                           color: Colors.white.withOpacity(0.5),

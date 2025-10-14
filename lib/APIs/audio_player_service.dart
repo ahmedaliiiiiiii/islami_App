@@ -1,27 +1,57 @@
-// ignore_for_file: unused_import
-
 import 'package:audioplayers/audioplayers.dart';
-import 'package:just_audio/just_audio.dart' hide AudioPlayer, PlayerState;
 
 class AudioPlayerService {
   final AudioPlayer _audioPlayer = AudioPlayer();
   String? _currentUrl;
+  bool _isPlaying = false;
+
+  AudioPlayer get audioPlayer => _audioPlayer;
 
   Future<void> playRadio(String url) async {
-    if (_currentUrl == url && _audioPlayer.state == PlayerState.playing) {
-      await _audioPlayer.pause();
-      return;
-    }
+    try {
+      if (_currentUrl == url && _isPlaying) {
+        await _audioPlayer.pause();
+        _isPlaying = false;
+        return;
+      }
 
-    _currentUrl = url;
-    await _audioPlayer.stop();
-    await _audioPlayer.play(UrlSource(url));
+      if (_currentUrl != null && _currentUrl != url) {
+        await _audioPlayer.stop();
+      }
+
+      _currentUrl = url;
+      await _audioPlayer.setSource(UrlSource(url));
+      await _audioPlayer.resume();
+      _isPlaying = true;
+    } catch (e) {
+      _isPlaying = false;
+      _currentUrl = null;
+      throw Exception('Failed to play radio: ${e.toString()}');
+    }
+  }
+
+  Future<void> pause() async {
+    try {
+      await _audioPlayer.pause();
+      _isPlaying = false;
+    } catch (e) {
+      // Handle error
+    }
   }
 
   Future<void> stop() async {
-    await _audioPlayer.stop();
-    _currentUrl = null;
+    try {
+      await _audioPlayer.stop();
+      _isPlaying = false;
+      _currentUrl = null;
+    } catch (e) {
+      // Handle error
+    }
   }
+
+  bool get isPlaying => _isPlaying;
+
+  String? get currentUrl => _currentUrl;
 
   void dispose() {
     _audioPlayer.dispose();
