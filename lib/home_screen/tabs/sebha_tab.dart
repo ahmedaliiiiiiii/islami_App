@@ -48,7 +48,8 @@ class _SebhaTabState extends State<SebhaTab>
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
     final isPortrait = screenSize.height > screenSize.width;
-
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: LayoutBuilder(
@@ -92,8 +93,9 @@ class _SebhaTabState extends State<SebhaTab>
                       ),
                       Image.asset(
                         AssetManager.IslamiMosque,
-                        width: isPortrait ? null : screenSize.width * 0.3,
                         fit: BoxFit.contain,
+                        height: screenHeight * 0.2,
+                        width: screenWidth * 0.7,
                       ),
                       SizedBox(height: isPortrait ? 20 : 10),
                       FittedBox(

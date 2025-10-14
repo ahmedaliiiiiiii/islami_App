@@ -75,7 +75,8 @@ class _QuranTabState extends State<QuranTab> {
     final screenSize = MediaQuery.of(context).size;
     final isPortrait = screenSize.height > screenSize.width;
     final isSearching = _searchController.text.isNotEmpty;
-
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: ColorManager.background,
@@ -95,7 +96,9 @@ class _QuranTabState extends State<QuranTab> {
                   Center(
                     child: Image.asset(
                       AssetManager.IslamiMosque,
-                      height: isPortrait ? 80 : 60,
+                      fit: BoxFit.contain,
+                      height: screenHeight * 0.2,
+                      width: screenWidth * 0.7,
                     ),
                   ),
                   const SizedBox(height: 20),

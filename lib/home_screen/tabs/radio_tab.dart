@@ -62,6 +62,8 @@ class _RadioTabState extends State<RadioTab> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: ColorManager.background,
       body: Container(
@@ -78,7 +80,7 @@ class _RadioTabState extends State<RadioTab> {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -86,8 +88,9 @@ class _RadioTabState extends State<RadioTab> {
                 Center(
                   child: Image.asset(
                     AssetManager.IslamiMosque,
-                    height: 80,
                     fit: BoxFit.contain,
+                    height: screenHeight * 0.2,
+                    width: screenWidth * 0.7,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -175,6 +178,7 @@ class _RadioTabState extends State<RadioTab> {
                 else
                   Expanded(
                     child: ListView.builder(
+                      physics: ScrollPhysics(parent: BouncingScrollPhysics()),
                       itemCount: radios!.length,
                       itemBuilder: (context, index) {
                         final radio = radios![index];
@@ -211,7 +215,7 @@ class _RadioStationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+      margin: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
         color: ColorManager.NavBarBack.withOpacity(0.8),
         borderRadius: BorderRadius.circular(16),
@@ -271,10 +275,10 @@ class _RadioStationCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       SizedBox(height: 4),
-                      Text(
-                        'Station ID: ${radio.id}',
-                        style: TextStyle(color: Colors.white70, fontSize: 14),
-                      ),
+                      // Text(
+                      //   'Station ID: ${radio.id}',
+                      //   style: TextStyle(color: Colors.white70, fontSize: 14),
+                      // ),
                     ],
                   ),
                 ),

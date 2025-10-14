@@ -26,6 +26,8 @@ class _HadithTabState extends State<HadithTab> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: ColorManager.background,
       body: Expanded(
@@ -49,12 +51,12 @@ class _HadithTabState extends State<HadithTab> {
                   child: Center(
                     child: Image.asset(
                       AssetManager.IslamiMosque,
-                      height: 115,
-                      fit: BoxFit.fitHeight,
+                      fit: BoxFit.contain,
+                      height: screenHeight * 0.2,
+                      width: screenWidth * 0.7,
                     ),
                   ),
                 ),
-                SizedBox(height: 30),
                 Expanded(
                   child: PageView.builder(
                     controller: PageController(
