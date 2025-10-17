@@ -1,5 +1,4 @@
-// ignore_for_file: avoid_print
-
+// lib/APIs/prayer_times_service.dart
 import 'package:dio/dio.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -8,69 +7,68 @@ class PrayerTimesService {
 
   Future<Map<String, dynamic>> getPrayerTimes() async {
     try {
-      // الحصول على الموقع الحالي
+      // Get current location
       Position position = await _getCurrentLocation();
 
-      // الحصول على اسم المدينة
-      String cityName = await getCityName(
+      // Get city name
+      String cityName = await _getCityName(
         position.latitude,
         position.longitude,
       );
 
+      // Fetch prayer times
       final response = await _dio.get(
         'http://api.aladhan.com/v1/timings/${_getTodayDate()}',
         queryParameters: {
           'latitude': position.latitude,
           'longitude': position.longitude,
-          'method': 4, // طريقة حساب جامعة أم القرى
-          'school': 0, // المذهب الحنفي
+          'method': 4, // Umm al-Qura method
+          'school': 0, // Hanafi
         },
       );
 
       if (response.statusCode == 200) {
         Map<String, dynamic> data = response.data['data'];
-        data['city'] = cityName; // إضافة اسم المدينة للبيانات
-        data['position'] = position; // إضافة الإحداثيات
+        data['city'] = cityName;
+        data['position'] = {
+          'lat': position.latitude,
+          'lng': position.longitude,
+        };
         return data;
       } else {
         throw Exception('Failed to load prayer times');
       }
     } catch (e) {
-      // إذا فشل الحصول على الموقع، استخدام بيانات افتراضية لمكة
-      print('Error getting location: $e');
+      print('📍 Location error: $e - Using default location (Makkah)');
       return await _getDefaultPrayerTimes();
     }
   }
 
   Future<Position> _getCurrentLocation() async {
-    bool serviceEnabled;
-    LocationPermission permission;
-
-    // تحقق إذا كانت خدمة الموقع مفعلة
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    // Check permissions
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      throw Exception('خدمة الموقع غير مفعلة');
+      throw Exception('Location services are disabled');
     }
 
-    permission = await Geolocator.checkPermission();
+    LocationPermission permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        throw Exception('تم رفض أذونات الموقع');
+        throw Exception('Location permissions denied');
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      throw Exception('أذونات الموقع مرفوضة بشكل دائم');
+      throw Exception('Location permissions permanently denied');
     }
 
     return await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.best,
+      desiredAccuracy: LocationAccuracy.bestForNavigation,
     );
   }
 
-  // دالة محسنة للحصول على اسم المدينة
-  Future<String> getCityName(double lat, double lng) async {
+  Future<String> _getCityName(double lat, double lng) async {
     try {
       final response = await _dio.get(
         'https://api.bigdatacloud.net/data/reverse-geocode-client',
@@ -82,20 +80,13 @@ class PrayerTimesService {
       );
 
       if (response.statusCode == 200) {
-        String city = response.data['city'] ?? '';
-        String country = response.data['countryName'] ?? '';
-
-        if (city.isNotEmpty && country.isNotEmpty) {
-          return '$city, $country';
-        } else if (city.isNotEmpty) {
-          return city;
-        } else {
-          return 'موقعك الحالي';
-        }
+        String city = response.data['city'] ?? 'Unknown City';
+        String country = response.data['countryName'] ?? 'Unknown Country';
+        return '$city, $country';
       }
-      return 'موقعك الحالي';
+      return 'Your Location';
     } catch (e) {
-      return 'موقعك الحالي';
+      return 'Your Location';
     }
   }
 
@@ -105,7 +96,7 @@ class PrayerTimesService {
   }
 
   Future<Map<String, dynamic>> _getDefaultPrayerTimes() async {
-    // بيانات افتراضية لمكة المكرمة
+    // Default to Makkah
     final response = await _dio.get(
       'http://api.aladhan.com/v1/timings/${_getTodayDate()}',
       queryParameters: {
@@ -118,7 +109,7 @@ class PrayerTimesService {
 
     if (response.statusCode == 200) {
       Map<String, dynamic> data = response.data['data'];
-      data['city'] = 'مكة المكرمة, السعودية';
+      data['city'] = 'Makkah, Saudi Arabia';
       return data;
     } else {
       throw Exception('Failed to load default prayer times');

@@ -45,7 +45,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildResponsiveNavigationBar() {
     if (ResponsiveManager.isDesktop) {
-      // Desktop: Side Navigation
       return NavigationRail(
         selectedIndex: SelectedIndex,
         onDestinationSelected: (newIndex) {
@@ -54,8 +53,8 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
         backgroundColor: ColorManager.NavBarBack,
-        selectedIconTheme: IconThemeData(color: Colors.white),
-        unselectedIconTheme: IconThemeData(color: Colors.white70),
+        selectedIconTheme: const IconThemeData(color: Colors.white),
+        unselectedIconTheme: const IconThemeData(color: Colors.white70),
         labelType: NavigationRailLabelType.all,
         destinations: [
           NavigationRailDestination(
@@ -106,7 +105,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       );
     } else {
-      // Mobile/Tablet: Bottom Navigation
       return NavigationBar(
         indicatorColor: ColorManager.IconNavBack.withOpacity(0.6),
         backgroundColor: ColorManager.NavBarBack,
@@ -168,5 +166,10 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       );
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 }

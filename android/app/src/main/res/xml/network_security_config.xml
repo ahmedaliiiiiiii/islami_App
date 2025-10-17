@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">mbcquran.ice.infomaniak.ch</domain>
+        <domain includeSubdomains="true">radio.maspero.eg</domain>
+        <domain includeSubdomains="true">stream.zeno.fm</domain>
+        <domain includeSubdomains="true">qurantv.azurewebsites.net</domain>
+    </domain-config>
+</network-security-config>

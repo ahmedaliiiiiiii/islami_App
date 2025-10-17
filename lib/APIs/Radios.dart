@@ -1,31 +1,24 @@
-/// id : 1
-/// name : "Radio Ibrahim Al-Akdar"
-/// url : "https://backup.qurango.net/radio/ibrahim_alakdar"
-/// recent_date : "2020-04-25 22:04:04"
-
-// ignore_for_file: dangling_library_doc_comments, file_names
+// في ملف Radios.dart - استبدلي الكود بالكامل بهذا:
+// ignore_for_file: file_names
 
 class Radios {
+  final int? id;
+  final String? name;
+  final String? url;
+  final String? recentDate;
+
   Radios({this.id, this.name, this.url, this.recentDate});
 
-  Radios.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
-    url = json['url'];
-    recentDate = json['recent_date'];
+  factory Radios.fromJson(Map<String, dynamic> json) {
+    return Radios(
+      id: json['id'],
+      name: json['name'],
+      url: json['url'],
+      recentDate: json['recent_date'],
+    );
   }
 
-  num? id;
-  String? name;
-  String? url;
-  String? recentDate;
-
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['name'] = name;
-    map['url'] = url;
-    map['recent_date'] = recentDate;
-    return map;
+    return {'id': id, 'name': name, 'url': url, 'recent_date': recentDate};
   }
 }

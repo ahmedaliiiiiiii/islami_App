@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:islami/home_screen.dart';
-import 'package:islami/onBoarding_screen/onboarding_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -8,14 +7,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Islami',
+      title: 'Islami - القرآن والحديث',
+      theme: ThemeData(
+        fontFamily: 'Tajawal',
+        primarySwatch: Colors.blue,
+        useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xFF121212),
+      ),
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true, fontFamily: 'Tajawal'),
-      routes: {
-        '/onboarding': (context) => const OnBoardingScreen(),
-        '/home': (context) => const HomeScreen(),
-      },
-      initialRoute: '/home',
+      home: const HomeScreen(),
     );
   }
 }
